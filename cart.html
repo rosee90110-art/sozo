@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ตะกร้าสินค้า</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>🛒 ตะกร้าสินค้า</h1>
+  <div id="cart-items">กำลังโหลด...</div>
+  <a href="index.html">← กลับไปหน้าร้าน</a>
+
+  <script>
+    // ดึงข้อมูลตะกร้าจาก localStorage
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    const cartDiv = document.getElementById("cart-items");
+
+    if (cart.length === 0) {
+      cartDiv.textContent = "ยังไม่มีสินค้าในตะกร้า";
+    } else {
+      cartDiv.innerHTML = cart.map(item => `<div>• ${item}</div>`).join("");
+    }
+  </script>
+</body>
+</html>

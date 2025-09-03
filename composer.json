@@ -1,0 +1,6 @@
+{
+    "require": {
+        "stripe/stripe-php": "^17.6",
+        "omise/omise-php": "^3.0"
+    }
+}
